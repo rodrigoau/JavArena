@@ -22,7 +22,7 @@ public class LoginSteps {
 
     @Before
     public void setUp() {
-        MobileDriverFactory.initMobileDriver("Android", "Pixel_10", "C:/Users/rodri/Downloads/automate_the_internet_mobile.apk");
+        MobileDriverFactory.initMobileDriver("Android", "Pixel_10", "D:/Development/automate_the_internet_mobile/build/app/outputs/apk/release/app-release.apk");
     }
 
     @Given("I open the mobile application")

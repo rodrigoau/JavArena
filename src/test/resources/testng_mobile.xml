@@ -5,10 +5,10 @@
     <test name="Android Tests - Emulador">
         <parameter name="platformName" value="Android"/>
         <parameter name="deviceName" value="Pixel_10"/>
-        <parameter name="appPath" value="C:/Users/rodri/Downloads/automate_the_internet_mobile.apk"/>
+        <parameter name="appPath" value="D:/Development/automate_the_internet_mobile/build/app/outputs/apk/release/app-release.apk"/>
 
         <classes>
-            <class name="com.rodrigo.tests.mobile.LoginScreenTest"/>
+            <class name="com.rodrigo.tests.mobile.GesturesTest"/>
         </classes>
     </test>
 

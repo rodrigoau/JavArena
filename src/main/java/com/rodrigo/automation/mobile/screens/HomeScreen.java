@@ -1,6 +1,7 @@
 package com.rodrigo.automation.mobile.screens;
 
 import com.rodrigo.automation.mobile.BaseMobilePage;
+import com.rodrigo.automation.mobile.Utils;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -15,15 +16,23 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class HomeScreen extends BaseMobilePage {
+    
+    Utils utils = new Utils();
+
     public HomeScreen(){
         super();
     }
 
-    private final By authCardLocator = AppiumBy.xpath("//android.widget.Button[@resource-id='home_card_auth']");
+    private final By authCardLocator = By.xpath("//*[@resource-id='home_card_auth']");
+    private final By gesturesCardLocator = By.xpath("//*[@resource-id='home_card_gestures']");
 
     public void clickOnLoginAndSignUpOption(){
         waitForElementVisible(authCardLocator);
         driver.findElement(authCardLocator).click();
+    }
+
+    public void clickOnGesturesCard(){
+        utils.scrollIntoView(gesturesCardLocator).click();
     }
 
     // 1) IMPLICIT WAIT
