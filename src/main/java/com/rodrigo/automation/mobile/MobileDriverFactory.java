@@ -3,6 +3,8 @@ package com.rodrigo.automation.mobile;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
+import io.appium.java_client.ios.IOSDriver;
+import io.appium.java_client.ios.options.XCUITestOptions;
 import org.openqa.selenium.WebDriver;
 
 import java.net.MalformedURLException;
@@ -30,6 +32,17 @@ public class MobileDriverFactory {
                         options.setApp(appPath);
                     }
                     driver = new AndroidDriver(serverUrl, options);
+                } else if (platformName.equalsIgnoreCase("iOS")) {
+                    XCUITestOptions options = new XCUITestOptions();
+                    options.setDeviceName(deviceName);
+                    options.setPlatformName("iOS");
+                    options.setAutomationName("XCUITest");
+                    options.setWdaLaunchTimeout(Duration.ofSeconds(60));
+                    options.setNewCommandTimeout(Duration.ofSeconds(120));
+                    if (appPath != null && !appPath.isEmpty()) {
+                        options.setApp(appPath);
+                    }
+                    driver = new IOSDriver(serverUrl, options);
                 } else {
                     throw new IllegalArgumentException("Platform not supported: " + platformName);
                 }
