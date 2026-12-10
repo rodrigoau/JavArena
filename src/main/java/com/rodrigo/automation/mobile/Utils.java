@@ -66,6 +66,30 @@ public class Utils extends BaseMobilePage {
     public void swipeDown()  { swipe(Direction.DOWN); }
 
     // ---------------------------------------------------------------------
+    // TAP
+    // ---------------------------------------------------------------------
+
+    /** Tap en el centro del elemento (espera a que sea visible). */
+    public void tap(By locator) {
+        tap(waitForElementVisible(locator));
+    }
+
+    /** Tap en el centro del elemento. */
+    public void tap(WebElement element) {
+        Map<String, Object> args = new HashMap<>();
+        args.put("elementId", ((RemoteWebElement) element).getId());
+        driver.executeScript("mobile: clickGesture", args);
+    }
+
+    /** Tap en coordenadas absolutas de la pantalla. */
+    public void tap(int x, int y) {
+        Map<String, Object> args = new HashMap<>();
+        args.put("x", x);
+        args.put("y", y);
+        driver.executeScript("mobile: clickGesture", args);
+    }
+
+    // ---------------------------------------------------------------------
     // SCROLL INTO VIEW
     // ---------------------------------------------------------------------
 

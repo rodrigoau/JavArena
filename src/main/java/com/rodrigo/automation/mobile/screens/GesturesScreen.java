@@ -4,9 +4,6 @@ import com.rodrigo.automation.mobile.BaseMobilePage;
 import com.rodrigo.automation.mobile.Utils;
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.RemoteWebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.Map;
 

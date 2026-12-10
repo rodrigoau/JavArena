@@ -140,10 +140,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.0</version>
+                <!-- 3.5.x: suiteXmlFiles de TestNG ya no se soporta a partir de 3.6.0 -->
+                <version>3.5.4</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <!-- <suiteXmlFile>src/test/resources/suites/testng-mobile.xml</suiteXmlFile> -->
+                        <suiteXmlFile>src/test/resources/testng-api.xml</suiteXmlFile>
                     </suiteXmlFiles>
                     <!-- Allure (TestNG y Cucumber) escribe en allure-results de la raíz; allure-maven lee de ahí -->
                     <systemPropertyVariables>
